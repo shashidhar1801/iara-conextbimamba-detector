@@ -87,8 +87,8 @@ def main() -> None:
     shutil.copytree(SOURCE, PACKAGE, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     for relative in ["app.py", "LICENSE", "MODEL_CARD.md", "CITATION.cff"]:
         copy_file(relative)
-    for source in sorted((REPO / "iara_conextbimamba").glob("*.py")):
-        copy_file(source.relative_to(REPO))
+    for module in sorted((REPO / ORIGINAL / "iara_conextbimamba").glob("*.py")):
+        copy_file_as(module.relative_to(REPO), Path("iara_conextbimamba") / module.name)
     copy_file_as(SOURCE_CHECKPOINT_REL, PACKAGE_CHECKPOINT_REL)
     copy_file_as(SOURCE_CHECKPOINT_REL.with_name("checkpoint.sha256"), "models/checkpoint.sha256")
     copy_file_as(SOURCE_CHECKPOINT_REL.with_name("validation_threshold.json"), "models/validation_threshold.json")

@@ -20,7 +20,11 @@ import torchaudio
 from scipy import signal
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(PROJECT_ROOT))
+# A public checkout includes the frozen resources in the original Windows release.
+RELEASE_RESOURCES = Path("deployment/windows_gui_v1/dist/ConExtBiMamba_GUI_v1.0.0")
+if not (PROJECT_ROOT / RELEASE_RESOURCES).is_dir():
+    RELEASE_RESOURCES = Path(".")
+sys.path.insert(0, str(PROJECT_ROOT / RELEASE_RESOURCES))
 
 PROJECT_IMPORT_ERROR: Exception | None = None
 try:
@@ -51,10 +55,6 @@ FROZEN_CHECKPOINT = (
     "revision_training/task3_matched_models/frozen_checkpoints/"
     "matched_conextbimamba/seed_20260825/best_checkpoint.pt"
 )
-# A public checkout includes the frozen resources in the original Windows release.
-RELEASE_RESOURCES = Path("deployment/windows_gui_v1/dist/ConExtBiMamba_GUI_v1.0.0")
-if not (PROJECT_ROOT / RELEASE_RESOURCES).is_dir():
-    RELEASE_RESOURCES = Path(".")
 if not (PROJECT_ROOT / FROZEN_CHECKPOINT).is_file():
     FROZEN_CHECKPOINT = (RELEASE_RESOURCES / "models/matched_conextbimamba_seed_20260825.pt").as_posix()
 

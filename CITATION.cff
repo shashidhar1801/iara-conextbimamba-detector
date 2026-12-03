@@ -1,12 +1,14 @@
 cff-version: 1.2.0
-title: "Underwater ConExtBiMamba Detector"
+title: "NTOU Ship Detector"
 message: "If you use this software, model, GUI, or benchmark package, please cite the associated manuscript and the IARA dataset."
 type: software
-version: "0.2.0"
-date-released: "2026-06-28"
+version: "1.0.1"
+date-released: "2026-12-03"
 license: "MIT"
 authors:
-  - name: "Shashidhar S."
+  - family-names: "Siddagangaiah"
+    given-names: "Shashidhar"
+    orcid: "https://orcid.org/0000-0001-7248-6538"
 abstract: "Research Streamlit dashboard and model package for passive underwater acoustic ship/background detection using a multi-resolution Underwater ConExtBiMamba detector trained and evaluated on the IARA benchmark."
 keywords:
   - passive acoustic monitoring
@@ -18,11 +20,15 @@ keywords:
   - Streamlit
 preferred-citation:
   type: article
-  title: "Underwater ConExtBiMamba Detector for Passive Acoustic Ship-Presence Prediction"
+  title: "Passive acoustic ship-presence prediction for marine operational awareness using multi-resolution Mamba-based sequence modeling"
   authors:
-    - name: "Shashidhar S."
-  year: 2026
-  notes: "Manuscript in preparation. Replace this entry with the final DOI and bibliographic details after publication."
+    - family-names: "Siddagangaiah"
+      given-names: "Shashidhar"
+      orcid: "https://orcid.org/0000-0001-7248-6538"
+  journal: "Ocean Engineering"
+  year: 2027
+  volume: 375
+  doi: "10.1016/j.oceaneng.2026.129841"
 references:
   - type: dataset
     title: "IARA: An Acoustical Recordings Archive"

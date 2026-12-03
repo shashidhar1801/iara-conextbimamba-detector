@@ -1,6 +1,8 @@
-# Underwater ConExtBiMamba Detector for IARA
+# NTOU Ship Detector
 
-This project trains a **Conformer-style underwater acoustic detector with multi-head self-attention replaced by external bidirectional Mamba (ExtBiMamba)** for passive **ship/background detection** on IARA.
+NTOU Ship Detector uses the ConExtBiMamba model to detect ship sounds in underwater recordings. Open a WAV file to inspect its spectrogram, the three segment scores, and the recording-level prediction.
+
+[Download the Windows GUI](https://github.com/shashidhar1801/iara-conextbimamba-detector/releases/download/v1.0.1/NTOU_Ship_Detector_v1.0.1_Windows.zip) · [Read the Ocean Engineering article](https://doi.org/10.1016/j.oceaneng.2026.129841) · [Try the example audio](https://doi.org/10.5281/zenodo.22177090)
 
 Default binary target:
 
@@ -13,23 +15,16 @@ The model is designed around **IARA v2** from Zenodo: archives `A.zip` through `
 
 The full IARA audio archive is not included in this GitHub repository because it
 is large and already publicly hosted. Download the dataset from the official
-Zenodo DOI: https://doi.org/10.5281/zenodo.15758636. A few small example WAV
+Zenodo DOI: https://doi.org/10.5281/zenodo.15777429. A few small example WAV
 files are included under `examples/wavs/` for GUI smoke testing.
 
 ## GUI Preview
 
-![Underwater ConExtBiMamba Streamlit dashboard](docs/Supplementary_Figure_S9_GUI_Dashboard.png)
-
-The manuscript-ready GUI screenshot is also available as a TIFF file at
-`docs/Supplementary_Figure_S9_GUI_Dashboard.tiff`.
+![NTOU Ship Detector showing a ship detection and its spectrogram](docs/NTOU_Ship_Detector.png)
 
 ### Windows GUI and walkthrough
 
-The verified Windows package is available at
-[`deployment/windows_gui_v1/dist/ConExtBiMamba_GUI_v1.0.0_Windows.zip`](deployment/windows_gui_v1/dist/ConExtBiMamba_GUI_v1.0.0_Windows.zip).
-Extract the ZIP and follow its `README_DEPLOYMENT.md`; the included VBS launchers
-install, start, verify, and stop the localhost-only dashboard without opening a
-console window.
+Extract the [Windows GUI v1.0.1 ZIP](https://github.com/shashidhar1801/iara-conextbimamba-detector/releases/download/v1.0.1/NTOU_Ship_Detector_v1.0.1_Windows.zip) and follow the included installation guide. The [original ConExtBiMamba GUI v1.0.0 release](https://github.com/shashidhar1801/iara-conextbimamba-detector/releases/tag/v1.0.0) remains available at its published address.
 
 Watch the interface walkthrough:
 [`media/Mamba_ship_detection.mp4`](media/Mamba_ship_detection.mp4).

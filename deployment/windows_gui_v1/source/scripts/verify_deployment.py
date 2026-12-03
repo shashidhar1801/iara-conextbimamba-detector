@@ -81,7 +81,7 @@ def verify_contract(app: Any, smoke: bool) -> tuple[dict[str, bool], dict[str, A
     long_audio = ROOT / "examples/wavs/demo_ship_300s.wav"
     short_audio = ROOT / "examples/wavs/smoke_test_5s.wav"
     checks = {
-        "app_version": app.APP_VERSION == "1.0.0-windows-deploy",
+        "app_version": app.APP_VERSION == "1.0.1-windows-deploy",
         "checkpoint_exists": checkpoint.is_file(),
         "checkpoint_hash": checkpoint.is_file() and sha256(checkpoint) == EXPECTED_CHECKPOINT_HASH,
         "benchmark_sample_rate": int(app.BENCHMARK_SAMPLE_RATE) == 16000,
@@ -152,7 +152,7 @@ def verify_contract(app: Any, smoke: bool) -> tuple[dict[str, bool], dict[str, A
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify the deployable ConExtBiMamba Windows GUI package.")
+    parser = argparse.ArgumentParser(description="Verify the deployable NTOU Ship Detector for Windows.")
     parser.add_argument("--quick", action="store_true", help="Verify integrity and imports without model inference.")
     parser.add_argument("--smoke", action="store_true", help="Also run benchmark and short-file inference smoke tests.")
     args = parser.parse_args()

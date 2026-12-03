@@ -14,7 +14,7 @@ New-Item -ItemType Directory -Force -Path $Logs | Out-Null
 Start-Transcript -LiteralPath $Log -Append | Out-Null
 
 try {
-    Write-Output "ConExtBiMamba GUI installation started: $(Get-Date -Format o)"
+    Write-Output "NTOU Ship Detector installation started: $(Get-Date -Format o)"
     Write-Output "Package root: $Root"
     Write-Output "Requested runtime: $Runtime"
 

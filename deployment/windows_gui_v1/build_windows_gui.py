@@ -14,14 +14,12 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 SOURCE = HERE / "source"
 DIST = HERE / "dist"
-PACKAGE_NAME = "ConExtBiMamba_GUI_v1.0.0"
+ORIGINAL = Path("deployment/windows_gui_v1/dist/ConExtBiMamba_GUI_v1.0.0")
+PACKAGE_NAME = "NTOU_Ship_Detector_v1.0.1"
 PACKAGE = DIST / PACKAGE_NAME
 ZIP_PATH = DIST / f"{PACKAGE_NAME}_Windows.zip"
-SOURCE_CHECKPOINT_REL = Path(
-    "revision_training/task3_matched_models/frozen_checkpoints/"
-    "matched_conextbimamba/seed_20260825/best_checkpoint.pt"
-)
 PACKAGE_CHECKPOINT_REL = Path("models/matched_conextbimamba_seed_20260825.pt")
+SOURCE_CHECKPOINT_REL = ORIGINAL / PACKAGE_CHECKPOINT_REL
 CHECKPOINT_SHA = "4b17c076a4121dfe3233a28214a81b4d0a1ee1b53209e2f668b960a6bc62b00a"
 
 
@@ -92,10 +90,10 @@ def main() -> None:
     for source in sorted((REPO / "iara_conextbimamba").glob("*.py")):
         copy_file(source.relative_to(REPO))
     copy_file_as(SOURCE_CHECKPOINT_REL, PACKAGE_CHECKPOINT_REL)
-    copy_file_as(SOURCE_CHECKPOINT_REL.with_name("best_checkpoint.sha256"), "models/checkpoint.sha256")
+    copy_file_as(SOURCE_CHECKPOINT_REL.with_name("checkpoint.sha256"), "models/checkpoint.sha256")
     copy_file_as(SOURCE_CHECKPOINT_REL.with_name("validation_threshold.json"), "models/validation_threshold.json")
     copy_file_as(
-        "revision_manuscript/task7_final_revision/tables/Main_Table_2_Corrected_Matched_Benchmark.csv",
+        ORIGINAL / "assets/corrected_benchmark.csv",
         "assets/corrected_benchmark.csv",
     )
     copy_file_as(
@@ -103,27 +101,8 @@ def main() -> None:
         "examples/wavs/demo_ship_300s.wav",
     )
     copy_file_as("examples/wavs/smoke_test_5s.wav", "examples/wavs/smoke_test_5s.wav")
-    copy_file_as("docs/Supplementary_Figure_S9_GUI_Dashboard.png", "assets/gui_preview.png")
+    copy_file_as("docs/NTOU_Ship_Detector.png", "assets/gui_preview.png")
     copy_file_as("media/Mamba_ship_detection.mp4", "assets/Mamba_ship_detection.mp4")
-
-    deployed_app = PACKAGE / "app.py"
-    app_text = deployed_app.read_text(encoding="utf-8")
-    old_checkpoint_block = '''FROZEN_CHECKPOINT = (
-    "revision_training/task3_matched_models/frozen_checkpoints/"
-    "matched_conextbimamba/seed_20260825/best_checkpoint.pt"
-)'''
-    new_checkpoint_block = 'FROZEN_CHECKPOINT = "models/matched_conextbimamba_seed_20260825.pt"'
-    if app_text.count(old_checkpoint_block) != 1:
-        raise RuntimeError("Could not deterministically map the repository checkpoint path to the short deployment path")
-    app_text = app_text.replace(old_checkpoint_block, new_checkpoint_block)
-    old_benchmark_path = (
-        'PROJECT_ROOT / "revision_manuscript/task7_final_revision/tables/'
-        'Main_Table_2_Corrected_Matched_Benchmark.csv"'
-    )
-    new_benchmark_path = 'PROJECT_ROOT / "assets/corrected_benchmark.csv"'
-    if app_text.count(old_benchmark_path) != 1:
-        raise RuntimeError("Could not deterministically map the corrected benchmark table to the short deployment path")
-    deployed_app.write_text(app_text.replace(old_benchmark_path, new_benchmark_path), encoding="utf-8")
 
     copied_checkpoint = PACKAGE / PACKAGE_CHECKPOINT_REL
     if sha256(copied_checkpoint) != CHECKPOINT_SHA:
@@ -132,8 +111,8 @@ def main() -> None:
     source_commit = git("rev-parse", "HEAD")
     source_branch = git("branch", "--show-current")
     provenance = {
-        "deployment": "ConExtBiMamba Windows GUI",
-        "deployment_version": "1.0.0",
+        "deployment": "NTOU Ship Detector",
+        "deployment_version": "1.0.1",
         "built_utc": datetime.now(timezone.utc).isoformat(),
         "source_branch": source_branch,
         "source_commit": source_commit,
@@ -232,7 +211,7 @@ def main() -> None:
         "checkpoint_sha256": CHECKPOINT_SHA,
         "source_commit": source_commit,
     }
-    (DIST / "DEPLOYMENT_BUILD_REPORT.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    (DIST / f"{PACKAGE_NAME}_BUILD_REPORT.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 

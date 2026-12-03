@@ -101,7 +101,7 @@ def main() -> int:
     opener = threading.Thread(target=open_when_ready, args=(url,), daemon=True)
     opener.start()
     with LOG.open("a", encoding="utf-8", buffering=1) as log, contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
-        print(f"[{utc_now()}] Starting ConExtBiMamba GUI at {url}")
+        print(f"[{utc_now()}] Starting NTOU Ship Detector at {url}")
         try:
             bootstrap.run(
                 str(APP),

@@ -1,5 +1,11 @@
 # Public Release Notes
 
+## NTOU Ship Detector v1.0.1
+
+The GUI heading and browser tab now use the NTOU Ship Detector name. This release includes the published article citation and updated GUI preview. The model, thresholds, and recording-level inference are the same as in v1.0.0.
+
+## Original release
+
 This package is prepared as a manuscript-supporting research release for the Underwater ConExtBiMamba Detector GUI and inference code.
 
 ## Included

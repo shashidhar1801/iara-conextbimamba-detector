@@ -9,9 +9,9 @@ command = "powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy By
 exitCode = shell.Run(command, 0, True)
 
 If exitCode = 0 Then
-    MsgBox "The ConExtBiMamba GUI server is stopped.", vbInformation, "ConExtBiMamba GUI"
+    MsgBox "The NTOU Ship Detector server is stopped.", vbInformation, "NTOU Ship Detector"
 Else
-    MsgBox "The server could not be stopped safely. Check runs\gui_server_state.json and logs\gui_launcher.log.", vbCritical, "ConExtBiMamba GUI"
+    MsgBox "The server could not be stopped safely. Check runs\gui_server_state.json and logs\gui_launcher.log.", vbCritical, "NTOU Ship Detector"
 End If
 WScript.Quit exitCode
 

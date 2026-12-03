@@ -1,4 +1,4 @@
-# ConExtBiMamba Windows GUI
+# NTOU Ship Detector for Windows
 
 The Windows GUI is a local Streamlit dashboard for acoustic ship/background
 screening. It supports single-file inference, batch processing, waveform and
@@ -10,9 +10,7 @@ on the local computer unless the user exports or moves them.
 
 ## Download
 
-Use the verified portable package:
-
-[`deployment/windows_gui_v1/dist/ConExtBiMamba_GUI_v1.0.0_Windows.zip`](deployment/windows_gui_v1/dist/ConExtBiMamba_GUI_v1.0.0_Windows.zip)
+[Download NTOU Ship Detector v1.0.1 for Windows](https://github.com/shashidhar1801/iara-conextbimamba-detector/releases/download/v1.0.1/NTOU_Ship_Detector_v1.0.1_Windows.zip). The [original v1.0.0 release](https://github.com/shashidhar1801/iara-conextbimamba-detector/releases/tag/v1.0.0) is also available.
 
 The release also includes a walkthrough video:
 
@@ -125,9 +123,7 @@ pip install -r requirements.txt
 streamlit run app.py --server.address 127.0.0.1 --server.fileWatcherType none
 ```
 
-The development app expects the frozen checkpoint at the repository path encoded
-in `app.py`. Users who only need inference should use the portable Windows ZIP,
-which contains the checkpoint at a short internal path.
+The checkout uses the bundled frozen checkpoint and benchmark table. The Windows ZIP contains the same files for standalone use.
 
 ## Data and use boundaries
 

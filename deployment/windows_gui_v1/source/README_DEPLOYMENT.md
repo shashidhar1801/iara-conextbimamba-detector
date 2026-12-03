@@ -1,4 +1,4 @@
-# ConExtBiMamba Ship Detector — Windows GUI 1.0
+# NTOU Ship Detector — Windows GUI 1.0.1
 
 This package is a local, offline research dashboard for acoustic ship/background screening. Audio inference runs on this computer; the Streamlit server binds only to `127.0.0.1` and is not exposed to the local network or internet.
 

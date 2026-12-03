@@ -37,7 +37,7 @@ except Exception as exc:  # pragma: no cover - exercised only in incomplete rele
     segment_cmvn = None  # type: ignore[assignment]
     build_model = None  # type: ignore[assignment]
 
-APP_VERSION = "1.0.0-windows-deploy"
+APP_VERSION = "1.0.1-windows-deploy"
 MAX_PUBLIC_DURATION_SEC = 30.0 * 60.0
 LARGE_FILE_MB_WARNING = 500.0
 EVENT_PROBABILITY_THRESHOLD = 0.5
@@ -51,6 +51,13 @@ FROZEN_CHECKPOINT = (
     "revision_training/task3_matched_models/frozen_checkpoints/"
     "matched_conextbimamba/seed_20260825/best_checkpoint.pt"
 )
+# A public checkout includes the frozen resources in the original Windows release.
+RELEASE_RESOURCES = Path("deployment/windows_gui_v1/dist/ConExtBiMamba_GUI_v1.0.0")
+if not (PROJECT_ROOT / RELEASE_RESOURCES).is_dir():
+    RELEASE_RESOURCES = Path(".")
+if not (PROJECT_ROOT / FROZEN_CHECKPOINT).is_file():
+    FROZEN_CHECKPOINT = (RELEASE_RESOURCES / "models/matched_conextbimamba_seed_20260825.pt").as_posix()
+
 FROZEN_DATA_CONFIG: dict[str, Any] = {
     "sample_rate": BENCHMARK_SAMPLE_RATE,
     "segment_seconds": FROZEN_SEGMENT_SECONDS,
@@ -787,6 +794,8 @@ def combined_png(result: dict[str, Any], mode_name: str) -> bytes:
 def load_benchmark_table() -> pd.DataFrame:
     path = PROJECT_ROOT / "revision_manuscript/task7_final_revision/tables/Main_Table_2_Corrected_Matched_Benchmark.csv"
     if not path.exists():
+        path = PROJECT_ROOT / RELEASE_RESOURCES / "assets/corrected_benchmark.csv"
+    if not path.exists():
         return pd.DataFrame()
     source = pd.read_csv(path)
     columns = {
@@ -1137,9 +1146,9 @@ def selected_mode_from_sidebar() -> str:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Underwater ConExtBiMamba Detector", page_icon="~", layout="wide")
+    st.set_page_config(page_title="NTOU Ship Detector", page_icon="~", layout="wide")
     apply_page_style()
-    st.title("Underwater ConExtBiMamba Detector")
+    st.title("NTOU Ship Detector")
     mode_name = selected_mode_from_sidebar()
     if not validate_mode_resources(mode_name):
         st.stop()
